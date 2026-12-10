@@ -1,4 +1,5 @@
 import { Container } from "@/components/Container";
+import { Words } from "@/components/Words";
 
 export function PageHero({
   muted,
@@ -13,12 +14,18 @@ export function PageHero({
     <section className="pt-16 pb-10 md:pt-24 md:pb-14">
       <Container>
         <div className="mx-auto max-w-[860px] text-left md:text-center">
-          <h1 className="headline display-xl rise">
-            <span className="text-muted">{muted} </span>
-            <span className="text-white">{emphasis}</span>
-          </h1>
+          <Words
+            as="h1"
+            load
+            delay={150}
+            className="headline display-xl"
+            parts={[
+              { text: muted, className: "text-muted" },
+              { text: emphasis, className: "text-white" },
+            ]}
+          />
           {children ? (
-            <div className="rise rise-delay-1 mt-8 max-w-2xl md:mx-auto">{children}</div>
+            <div className="rise mt-8 max-w-2xl md:mx-auto" style={{ animationDelay: "550ms" }}>{children}</div>
           ) : null}
         </div>
       </Container>

@@ -34,10 +34,10 @@ export default function AboutPage() {
 
       <section id="how" className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg mx-auto max-w-3xl text-left text-white md:text-center">
+          <h2 data-reveal="up" className="headline display-lg mx-auto max-w-3xl text-left text-white md:text-center">
             Here’s <span className="italic text-muted">how</span> I help you.
           </h2>
-          <div className="mt-16 grid gap-12 md:grid-cols-3">
+          <div data-reveal="stagger" className="mt-16 grid gap-12 md:grid-cols-3">
             <Help
               title="Behavior"
               body="I stay curious, outcome-focused, and pragmatic. I build trust by working from the user’s actual anxiety — then designing the path that removes it."
@@ -56,10 +56,10 @@ export default function AboutPage() {
 
       <section id="industries" className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg max-w-3xl text-white">
+          <h2 data-reveal="up" className="headline display-lg max-w-3xl text-white">
             Complex products, made simple.
           </h2>
-          <div className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-reveal="stagger" className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((item) => (
               <div key={item.title}>
                 <h3 className="font-ui text-[16px] font-medium text-white">
@@ -76,7 +76,7 @@ export default function AboutPage() {
 
       <section id="workexperience" className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg max-w-3xl text-white">
+          <h2 data-reveal="up" className="headline display-lg max-w-3xl text-white">
             Selected product work.
           </h2>
           <div className="mt-12">
@@ -99,7 +99,7 @@ export default function AboutPage() {
             <div className="flex flex-col gap-8">
               <PortraitImage variant="card" className="max-w-[420px]" />
               <div>
-                <h2 className="headline display-lg text-white">Where I come from.</h2>
+                <h2 data-reveal="up" className="headline display-lg text-white">Where I come from.</h2>
                 <p className="mt-6 max-w-xl font-ui text-[16px] font-medium leading-[1.6] text-subtle">
                   Based in Tehran, I trained first as an urban planner — learning to
                   read how people move through systems, and where those systems fail
@@ -132,8 +132,8 @@ export default function AboutPage() {
 
       <section id="contact-details" className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg text-white">Contact and socials.</h2>
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 data-reveal="up" className="headline display-lg text-white">Contact and socials.</h2>
+          <div data-reveal="stagger" className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             <Detail label="Email" value={site.email} href={`mailto:${site.email}`} />
             <Detail label="Phone" value={site.phoneDisplay} href={`tel:${site.phone}`} />
             <Detail label="Address" value={site.location} />
@@ -146,10 +146,10 @@ export default function AboutPage() {
 
       <section id="education" className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg text-white">
+          <h2 data-reveal="up" className="headline display-lg text-white">
             Education, courses, and language.
           </h2>
-          <div className="mt-12 grid gap-16 lg:grid-cols-2">
+          <div data-reveal="stagger" className="mt-12 grid gap-16 lg:grid-cols-2">
             <div>
               {education.map((item) => (
                 <div key={item.program} className="border-t border-line-dim py-8">

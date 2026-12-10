@@ -6,7 +6,7 @@ export function LightCard({
   body: string;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-[18px] bg-[#f5f5f7] p-8">
+    <div className="light-card flex flex-col gap-2 rounded-[18px] bg-[#f5f5f7] p-8">
       <h3 className="font-ui text-[16px] font-medium tracking-[-0.1px] text-[#1d1d1f]">
         {title}
       </h3>

@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
 import { ProjectCover } from "@/components/ProjectCover";
 import { TagList } from "@/components/TagList";
+import { Words } from "@/components/Words";
 import { cases } from "@/lib/data";
 import { caseJsonLd, JsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -58,11 +59,15 @@ export default async function CasePage({ params }: Props) {
       <JsonLd data={caseJsonLd(item)} />
       <section className="pt-16 pb-10 md:pt-24">
         <Container>
-          <p className="font-ui text-[15px] font-medium text-subtle">{item.title}</p>
-          <h1 className="headline display-xl mt-4 max-w-4xl text-white">
-            {item.headline}
-          </h1>
-          <p className="mt-5 font-ui text-[15px] font-medium text-subtle">
+          <p className="rise font-ui text-[15px] font-medium text-subtle">{item.title}</p>
+          <Words
+            as="h1"
+            load
+            delay={120}
+            className="headline display-xl mt-4 max-w-4xl text-white"
+            parts={[item.headline]}
+          />
+          <p className="rise mt-5 font-ui text-[15px] font-medium text-subtle" style={{ animationDelay: "500ms" }}>
             {item.role}
           </p>
         </Container>
@@ -70,7 +75,9 @@ export default async function CasePage({ params }: Props) {
 
       <section className="pb-4 md:pb-8">
         <Container>
-          <ProjectCover item={item} priority />
+          <div className="cover-in">
+            <ProjectCover item={item} priority />
+          </div>
         </Container>
       </section>
 
@@ -78,7 +85,7 @@ export default async function CasePage({ params }: Props) {
         <Container>
           <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
-              <h2 className="headline display-md text-white">My role</h2>
+              <h2 data-reveal="up" className="headline display-md text-white">My role</h2>
               <p className="mt-2 font-display text-[18px] font-medium tracking-[-0.4px] text-faint md:text-[20px] lg:text-[22px]">
                 Where did the story begin?
               </p>
@@ -100,8 +107,8 @@ export default async function CasePage({ params }: Props) {
 
       <section id="success" className="py-16 md:py-24">
         <Container>
-          <h2 className="headline display-lg text-white">Opportunities</h2>
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
+          <h2 data-reveal="up" className="headline display-lg text-white">Opportunities</h2>
+          <div data-reveal="stagger" className="mt-12 grid gap-12 md:grid-cols-2">
             {item.opportunities.map((entry) => (
               <div key={entry.title}>
                 <h3 className="subhead text-[22px] text-white">{entry.title}</h3>
@@ -116,8 +123,8 @@ export default async function CasePage({ params }: Props) {
 
       <section id="approach" className="py-16 md:py-24">
         <Container>
-          <h2 className="headline display-lg text-white">Approach</h2>
-          <div className="mt-12 grid gap-12 md:grid-cols-3">
+          <h2 data-reveal="up" className="headline display-lg text-white">Approach</h2>
+          <div data-reveal="stagger" className="mt-12 grid gap-12 md:grid-cols-3">
             {item.approach.map((entry) => (
               <div key={entry.title}>
                 <h3 className="subhead text-[22px] text-white">{entry.title}</h3>
@@ -132,8 +139,8 @@ export default async function CasePage({ params }: Props) {
 
       <section id="outcomes" className="py-16 md:py-24">
         <Container>
-          <h2 className="headline display-lg text-white">Impact and outcomes</h2>
-          <div className="mt-12 grid gap-12 md:grid-cols-3">
+          <h2 data-reveal="up" className="headline display-lg text-white">Impact and outcomes</h2>
+          <div data-reveal="stagger" className="mt-12 grid gap-12 md:grid-cols-3">
             {item.outcomes.map((entry) => (
               <div key={entry.title}>
                 <h3 className="subhead text-[22px] text-white">{entry.title}</h3>
@@ -148,7 +155,7 @@ export default async function CasePage({ params }: Props) {
 
       <section id="work" className="py-16 md:py-24">
         <Container>
-          <h2 className="headline display-lg text-white">See the full project</h2>
+          <h2 data-reveal="up" className="headline display-lg text-white">See the full project</h2>
           <p className="mt-5 max-w-2xl font-ui text-[16px] font-medium leading-[1.6] text-subtle">
             Walk through the interactive prototype, or read the story behind the
             work where it was first shared.

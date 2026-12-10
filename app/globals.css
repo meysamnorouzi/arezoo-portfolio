@@ -365,12 +365,518 @@ body {
   box-shadow: 0 0 12px rgba(61, 220, 151, 0.8);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .rise {
-    animation: none;
+/* ==========================================================================
+   Motion
+   Easing: a long, soft "expo out" so things arrive quickly and settle slowly.
+   Everything here is switched off under prefers-reduced-motion (end of file).
+   ========================================================================== */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page transition: app/template.tsx re-mounts on every navigation. -------- */
+
+.page-enter {
+  animation: page-enter 0.7s var(--ease-out) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
   }
-  .portrait-img,
-  .project-cover-img {
-    transition: none;
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Header ----------------------------------------------------------------- */
+
+.site-header {
+  animation: header-in 0.9s var(--ease-out) both;
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.site-header[data-scrolled="true"] {
+  border-bottom-color: var(--line-dim);
+  background-color: rgba(13, 13, 13, 0.82);
+  box-shadow: 0 12px 40px -24px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Scroll progress: pure CSS where scroll-driven animations exist. -------- */
+
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 2px;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, #3ddc97, #7aa2ff 60%, #ffffff);
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes scroll-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Split headlines: each word rises out of its own mask. ------------------- */
+
+.words .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for descenders inside the mask without shifting the line. */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.words .w > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* On load (hero, page heroes): plays without waiting for JavaScript. */
+.words-load .w > span {
+  animation: word-rise 1.1s var(--ease-out) both;
+  animation-delay: calc(var(--delay, 0ms) + var(--i, 0) * 55ms);
+}
+
+@keyframes word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%) rotate(4deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* Scroll reveal ----------------------------------------------------------
+   `html.motion` is set by an inline script before paint, so without
+   JavaScript nothing is ever hidden. components/Motion.tsx sets
+   [data-in] when an element enters the viewport. */
+
+html.motion [data-reveal] {
+  --reveal-y: 32px;
+  transition:
+    opacity 1s var(--ease-out),
+    transform 1.1s var(--ease-out),
+    filter 1s var(--ease-out),
+    clip-path 1.3s var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+
+html.motion [data-reveal=""]:not([data-in]),
+html.motion [data-reveal="up"]:not([data-in]) {
+  opacity: 0;
+  transform: translateY(var(--reveal-y));
+  filter: blur(6px);
+}
+
+html.motion [data-reveal="fade"]:not([data-in]) {
+  opacity: 0;
+}
+
+/* Images and media: open from a soft inset with a slight zoom-out. */
+html.motion [data-reveal="media"]:not([data-in]) {
+  opacity: 0;
+  transform: scale(0.96) translateY(24px);
+  clip-path: inset(8% 6% 8% 6% round 24px);
+}
+
+html.motion [data-reveal="media"][data-in] {
+  clip-path: inset(0 0 0 0 round 0);
+}
+
+/* Words: the mask lives on the element, the motion on each word. */
+html.motion [data-reveal="words"] .w > span {
+  transition:
+    transform 1.1s var(--ease-out),
+    opacity 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 45ms);
+}
+
+html.motion [data-reveal="words"]:not([data-in]) .w > span {
+  opacity: 0;
+  transform: translateY(105%) rotate(4deg);
+  filter: blur(6px);
+}
+
+/* Stagger: the container stays still, its children arrive one by one.
+   Motion.tsx writes --i on each child. */
+html.motion [data-reveal="stagger"] {
+  transition: none;
+}
+
+html.motion [data-reveal="stagger"] > * {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * var(--step, 80ms));
+}
+
+html.motion [data-reveal="stagger"]:not([data-in]) > * {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(5px);
+}
+
+html.motion [data-reveal="stagger"][data-pop]:not([data-in]) > * {
+  transform: translateY(14px) scale(0.86);
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.hero-grid {
+  animation: grid-drift 60s linear infinite;
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 72px 72px;
+  }
+}
+
+/* Spotlight that follows the pointer (components/HeroSpotlight.tsx). */
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 40%),
+    rgba(61, 220, 151, 0.075),
+    rgba(122, 162, 255, 0.035) 40%,
+    transparent 70%
+  );
+}
+
+.hero-shell:hover .hero-spotlight {
+  opacity: 1;
+}
+
+.hero-portrait {
+  animation: portrait-in 1.6s var(--ease-out) 0.15s both;
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(1.04);
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.hero-portrait-glow {
+  animation: glow-breathe 9s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes glow-breathe {
+  from {
+    opacity: 0.75;
+    transform: translate3d(-2%, 1%, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+  }
+}
+
+.status-dot {
+  position: relative;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #3ddc97;
+  animation: dot-ping 2.4s var(--ease-out) infinite;
+}
+
+@keyframes dot-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.hero-tags span:not(.hero-sep) {
+  transition: color 0.3s ease;
+}
+
+.hero-tags span:not(.hero-sep):hover {
+  color: #fff;
+}
+
+/* Case study cover on load. */
+.cover-in {
+  animation: cover-in 1.4s var(--ease-out) 0.35s both;
+}
+
+@keyframes cover-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.97);
+    clip-path: inset(6% 4% 0 4% round 24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+/* Buttons: a light sweep on hover. -------------------------------------- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(13, 13, 13, 0.13) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -16px rgba(255, 255, 255, 0.35);
+}
+
+.btn:hover::before {
+  transform: translateX(120%);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Cards ------------------------------------------------------------------ */
+
+.light-card {
+  transition:
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+
+.light-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(255, 255, 255, 0.22);
+}
+
+.skill-pill {
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.skill-pill:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Home project list ------------------------------------------------------ */
+
+.project-row {
+  transition: opacity 0.45s ease;
+}
+
+.project-title {
+  display: inline-block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+/* Underline drawn as a background so it can animate. */
+.project-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 4px;
+  text-decoration: none;
+}
+
+html.motion .project-link {
+  background-size: 0% 1px;
+  transition: background-size 1s var(--ease-out);
+  transition-delay: calc(var(--delay, 0ms) + var(--i, 0) * 80ms + 350ms);
+}
+
+html.motion [data-in] .project-link {
+  background-size: 100% 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-list:hover .project-row {
+    opacity: 0.4;
+  }
+
+  .project-list .project-row:hover {
+    opacity: 1;
+  }
+
+  .project-row:hover .project-title {
+    transform: translateX(8px);
+  }
+
+  .project-row:hover .project-link {
+    animation: underline-redraw 0.8s var(--ease-out);
+  }
+}
+
+@keyframes underline-redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  45% {
+    background-position: 100% 100%;
+    background-size: 0% 1px;
+  }
+  46% {
+    background-position: 0 100%;
+    background-size: 0% 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Roles list ------------------------------------------------------------- */
+
+.role-row .role-headline {
+  transition: transform 0.6s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .role-row:hover .role-headline {
+    transform: translateX(-8px);
+  }
+}
+
+/* Reduced motion: no movement, everything visible. ----------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .hero-grid,
+  .hero-portrait-glow,
+  .status-dot::after,
+  .scroll-progress {
+    animation: none !important;
+  }
+
+  .scroll-progress,
+  .hero-spotlight {
+    display: none !important;
   }
 }

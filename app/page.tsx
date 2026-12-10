@@ -1,11 +1,13 @@
 import { Button } from "@/components/Button";
-import { CaseBlock } from "@/components/CaseBlock";
 import { Container } from "@/components/Container";
+import { HeroSpotlight } from "@/components/HeroSpotlight";
 import { LightCard } from "@/components/LightCard";
 import { PortraitImage } from "@/components/PortraitImage";
+import { ProjectList } from "@/components/ProjectList";
 import { RolesList } from "@/components/RolesList";
 import { TagList } from "@/components/TagList";
-import { capabilities, cases, industries } from "@/lib/data";
+import { Words } from "@/components/Words";
+import { capabilities, cases, industries, skills } from "@/lib/data";
 import { site } from "@/lib/site";
 
 export default function HomePage() {
@@ -23,6 +25,7 @@ export default function HomePage() {
           }}
         />
         <div aria-hidden className="hero-grid" />
+        <HeroSpotlight />
         <Container className="relative">
           <div className="grid items-end gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
             <div className="flex flex-col items-start pt-16 text-left md:pt-24 lg:self-center lg:py-28">
@@ -30,13 +33,20 @@ export default function HomePage() {
                 <span className="status-dot" />
                 {site.role} · {site.location}
               </p>
-              <h1 className="headline display-xl rise rise-delay-1 mt-6 max-w-[720px]">
-                <span className="text-[#b3b3b3]">I’m {site.firstName}, </span>
-                <span className="text-white">
-                  designing products people trust to use.
-                </span>
-              </h1>
-              <div className="rise rise-delay-2 mt-6 max-w-xl font-ui text-[16px] font-medium leading-[1.6] tracking-[-0.1px] text-[#86868b] md:text-[17px]">
+              <Words
+                as="h1"
+                load
+                delay={120}
+                className="headline display-xl mt-6 max-w-[720px]"
+                parts={[
+                  { text: `I’m ${site.firstName},`, className: "text-[#b3b3b3]" },
+                  { text: "designing products people trust to use.", className: "text-white" },
+                ]}
+              />
+              <div
+                className="rise mt-6 max-w-xl font-ui text-[16px] font-medium leading-[1.6] tracking-[-0.1px] text-[#86868b] md:text-[17px]"
+                style={{ animationDelay: "620ms" }}
+              >
                 <p>
                   I enable product teams to make{" "}
                   <span className="text-white">confident</span> decisions and{" "}
@@ -44,13 +54,18 @@ export default function HomePage() {
                   design as a strategic lever.
                 </p>
               </div>
-              <div className="rise rise-delay-3 mt-9 flex flex-wrap items-center gap-3">
+              <div
+                className="rise mt-9 flex flex-wrap items-center gap-3"
+                style={{ animationDelay: "760ms" }}
+              >
                 <Button href="/contact">Let’s Connect</Button>
                 <Button href="/projects" variant="outline">
                   View Work
                 </Button>
               </div>
-              <div className="rise rise-delay-3 mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 whitespace-nowrap font-ui text-[12px] font-medium tracking-[0.06em] text-faint sm:gap-x-4 sm:text-[13px]">
+              <div
+                style={{ animationDelay: "900ms" }}
+                className="hero-tags rise mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 whitespace-nowrap font-ui text-[12px] font-medium tracking-[0.06em] text-faint sm:gap-x-4 sm:text-[13px]">
                 <span>SUBSCRIPTION</span>
                 <span className="hero-sep" />
                 <span>AI PRODUCTS</span>
@@ -59,34 +74,73 @@ export default function HomePage() {
               </div>
             </div>
 
-            <PortraitImage variant="hero" priority className="rise rise-delay-1" />
+            <PortraitImage variant="hero" priority />
           </div>
         </Container>
         <div aria-hidden className="hero-fade" />
       </section>
 
-      <section className="py-16 md:py-28">
+      <section id="projects" className="pt-16 pb-12 md:pt-24 md:pb-20">
         <Container>
-          <h2 className="headline display-lg mx-auto max-w-3xl text-left md:text-center">
-            <span className="text-white">Clear priorities.</span>
-            <span className="text-[#6e6e73]"> Confident decisions.</span>
-          </h2>
-          <div className="mt-14 grid gap-4 md:grid-cols-3">
+          <div className="flex items-end justify-between gap-6">
+            <Words parts={["Projects"]} className="headline display-lg text-white" />
+            <p
+              data-reveal="fade"
+              className="pb-1 font-ui text-[13px] font-medium uppercase tracking-[0.08em] text-faint"
+              style={{ "--delay": "200ms" } as React.CSSProperties}
+            >
+              Selected work
+            </p>
+          </div>
+          <div className="mt-8 md:mt-10">
+            <ProjectList />
+          </div>
+        </Container>
+      </section>
+
+      <section id="skills" className="py-16 md:py-28">
+        <Container>
+          <Words
+            className="headline display-lg mx-auto max-w-3xl text-left md:text-center"
+            parts={[
+              { text: "Clear priorities.", className: "text-white" },
+              { text: "Confident decisions.", className: "text-[#6e6e73]" },
+            ]}
+          />
+          <div data-reveal="stagger" className="mt-14 grid gap-4 md:grid-cols-3">
             {capabilities.map((item) => (
               <LightCard key={item.title} title={item.title} body={item.body} />
             ))}
           </div>
+          <ul
+            data-reveal="stagger"
+            data-pop
+            style={{ "--step": "45ms", "--delay": "150ms" } as React.CSSProperties}
+            className="mt-10 flex flex-wrap justify-start gap-2 md:justify-center"
+          >
+            {skills.map((skill) => (
+              <li
+                key={skill}
+                className="skill-pill rounded-full border border-white/10 px-4 py-2 font-ui text-[13px] font-medium tracking-[-0.1px] text-muted"
+              >
+                {skill}
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
       <section className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg max-w-3xl">
-            <span className="text-[#86868b]">I’ve contributed as a </span>
-            <span className="text-white">product designer </span>
-            <span className="text-[#86868b]">across </span>
-            <span className="text-white">subscription, AI, and wellness:</span>
-          </h2>
+          <Words
+            className="headline display-lg max-w-3xl"
+            parts={[
+              { text: "I’ve contributed as a", className: "text-[#86868b]" },
+              { text: "product designer", className: "text-white" },
+              { text: "across", className: "text-[#86868b]" },
+              { text: "subscription, AI, and wellness:", className: "text-white" },
+            ]}
+          />
           <div className="mt-12">
             <RolesList />
           </div>
@@ -95,10 +149,15 @@ export default function HomePage() {
 
       <section className="py-16 md:py-28">
         <Container>
-          <h2 className="headline display-lg mx-auto max-w-3xl text-left text-white md:text-center">
-            Complex products, made simple.
-          </h2>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Words
+            className="headline display-lg mx-auto max-w-3xl text-left text-white md:text-center"
+            parts={["Complex products, made simple."]}
+          />
+          <div
+            data-reveal="stagger"
+            style={{ "--step": "70ms" } as React.CSSProperties}
+            className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             {industries.map((item) => (
               <LightCard key={item.title} title={item.title} body={item.body} />
             ))}
@@ -109,30 +168,27 @@ export default function HomePage() {
       <section className="py-16 md:py-28">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <h2 className="headline display-lg text-white">
-              I recently designed Pico AI, making an AI product feel clear in
-              dark mode.
-            </h2>
-            <p className="mt-4 font-ui text-[15px] font-medium text-[#86868b]">
+            <Words
+              className="headline display-lg text-white"
+              parts={["I recently designed Pico AI, making an AI product feel clear in dark mode."]}
+            />
+            <p data-reveal="up" className="mt-4 font-ui text-[15px] font-medium text-[#86868b]">
               {featured.role}
             </p>
-            <p className="mt-6 font-ui text-[16px] font-medium leading-[1.6] tracking-[-0.1px] text-[#86868b]">
+            <p
+              data-reveal="up"
+              style={{ "--delay": "120ms" } as React.CSSProperties}
+              className="mt-6 font-ui text-[16px] font-medium leading-[1.6] tracking-[-0.1px] text-[#86868b]">
               {featured.summary}
             </p>
-            <div className="mt-6">
+            <div data-reveal="up" style={{ "--delay": "220ms" } as React.CSSProperties} className="mt-6">
               <TagList tags={featured.tags} />
             </div>
-          </div>
-        </Container>
-      </section>
-
-      <section id="cases" className="py-16 md:py-28">
-        <Container>
-          <h2 className="headline display-lg text-white">Projects</h2>
-          <div className="mt-10">
-            {cases.map((item) => (
-              <CaseBlock key={item.slug} item={item} />
-            ))}
+            <div data-reveal="up" style={{ "--delay": "320ms" } as React.CSSProperties} className="mt-8">
+              <Button href={`/work/${featured.slug}`} variant="solid">
+                View Case Story
+              </Button>
+            </div>
           </div>
         </Container>
       </section>

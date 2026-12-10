@@ -239,6 +239,33 @@ export const cases: CaseStudy[] = [
   },
 ];
 
+/**
+ * Project list on the home page: title, one line, and links only.
+ * Images and the full story live on the detail page (`/work/[slug]`).
+ * A project without a `slug` has no case study yet, so "View detail"
+ * points to Instagram until one is written.
+ */
+export type ProjectListing = {
+  title: string;
+  subtitle: string;
+  /** Case study slug in `cases`, when a detail page exists. */
+  slug?: string;
+  /** Live site. Shown as the "website" link when set. */
+  website?: string;
+};
+
+export const projectListings: ProjectListing[] = [
+  // TODO: replace with the live URL of each website.
+  { title: "Dr. Shakib", subtitle: "Website & Experience Redesign", website: "https://www.instagram.com/arezouiux" },
+  { title: "Pafix Bartar", subtitle: "B2B Footwear Website", website: "https://www.instagram.com/arezouiux" },
+  { title: "Coffee Subscription", subtitle: "Website & Experience Redesign", slug: "coffee-subscription" },
+  { title: "Voris", subtitle: "Website & Experience Redesign" },
+  { title: "Lara", subtitle: "Website & Experience Redesign" },
+  { title: "Tecto", subtitle: "Website & Experience Redesign" },
+  { title: "Pico Ai", subtitle: "Website & Experience Redesign", slug: "pico-ai" },
+  { title: "Human", subtitle: "Website & Experience Redesign" },
+];
+
 export const capabilities = [
   {
     title: "Create Clarity",

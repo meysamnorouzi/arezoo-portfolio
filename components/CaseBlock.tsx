@@ -8,7 +8,10 @@ export function CaseBlock({ item }: { item: CaseStudy }) {
 
   return (
     <article className="border-t border-line-dim py-12 md:py-16">
-      <ProjectCover item={item} href={href} crop />
+      <div data-reveal="media">
+        <ProjectCover item={item} href={href} crop />
+      </div>
+      <div data-reveal="up">
       <h3 className="headline display-md mt-8 text-white md:mt-10">
         <Link href={href} className="transition-opacity hover:opacity-80">
           {item.title}
@@ -37,6 +40,7 @@ export function CaseBlock({ item }: { item: CaseStudy }) {
             View in prototype
           </a>
         ) : null}
+      </div>
       </div>
     </article>
   );

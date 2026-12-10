@@ -10,17 +10,17 @@ export function RolesList() {
 
   return (
     <div>
-      <ul>
+      <ul data-reveal="stagger">
         {visible.map((item) => (
           <li key={item.slug} className="border-t border-white/8 first:border-t-0">
             <Link
               href={`/work/${item.slug}`}
-              className="group flex flex-col gap-2 rounded-[18px] px-2 py-8 transition-colors hover:bg-white/[0.03] md:flex-row md:items-baseline md:justify-between md:gap-8"
+              className="role-row group flex flex-col gap-2 rounded-[18px] px-2 py-8 transition-colors hover:bg-white/[0.03] md:flex-row md:items-baseline md:justify-between md:gap-8"
             >
               <span className="font-ui text-[16px] font-medium tracking-[-0.1px] text-muted group-hover:text-white">
                 {item.role}
               </span>
-              <span className="headline display-md max-w-xl text-left text-white md:text-right md:text-[26px]">
+              <span className="role-headline headline display-md max-w-xl text-left text-white md:text-right md:text-[26px]">
                 {item.headline.replace(/\.$/, "")}
               </span>
             </Link>

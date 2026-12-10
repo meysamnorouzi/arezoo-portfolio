@@ -68,7 +68,7 @@ export default function ContactPage() {
             </aside>
 
             <div>
-              <h2 className="headline display-lg text-white">Reach me directly.</h2>
+              <h2 data-reveal="up" className="headline display-lg text-white">Reach me directly.</h2>
               <p className="mt-5 max-w-lg font-ui text-[16px] font-medium leading-[1.6] text-subtle">
                 Email is the fastest way to start. A few lines on the product,
                 where people hesitate today, and your timeline help me reply

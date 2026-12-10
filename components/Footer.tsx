@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { Words } from "@/components/Words";
 import { nav, site } from "@/lib/site";
 
 export function Footer() {
@@ -8,14 +9,22 @@ export function Footer() {
     <footer>
       <Container className="py-24 md:py-32">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="headline display-lg text-white">
-            Let’s make the next product easier to trust.
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl font-ui text-[16px] font-medium leading-[1.6] tracking-[-0.1px] text-subtle">
+          <Words
+            className="headline display-lg text-white"
+            parts={["Let’s make the next product easier to trust."]}
+          />
+          <p
+            data-reveal="up"
+            style={{ "--delay": "200ms" } as React.CSSProperties}
+            className="mx-auto mt-6 max-w-xl font-ui text-[16px] font-medium leading-[1.6] tracking-[-0.1px] text-subtle">
             I partner on research, structure, and interface — from first visit to a
             decision people feel ready to make.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+          <div
+            data-reveal="stagger"
+            style={{ "--delay": "300ms" } as React.CSSProperties}
+            className="mt-10 flex flex-wrap items-center justify-center gap-3"
+          >
             <Button href="/projects" variant="solid">
               View Projects
             </Button>
@@ -27,7 +36,7 @@ export function Footer() {
       <div className="hairline" />
 
       <Container className="py-16 md:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal="stagger" className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-ui text-[13px] font-medium uppercase tracking-[0.08em] text-white">
               Navigate

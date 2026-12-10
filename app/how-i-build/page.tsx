@@ -31,13 +31,13 @@ export default function HowIBuildPage() {
             <p className="font-ui text-[13px] font-medium uppercase tracking-[0.12em] text-faint">
               {stage.label}
             </p>
-            <h2 className="headline display-lg mt-4 max-w-3xl text-white">
+            <h2 data-reveal="up" className="headline display-lg mt-4 max-w-3xl text-white">
               {stage.question}
             </h2>
             <p className="mt-5 font-ui text-[16px] font-medium text-subtle">
               {stage.lead}
             </p>
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
+            <div data-reveal="stagger" className="mt-12 grid gap-10 md:grid-cols-3">
               {stage.items.map((item) => (
                 <div key={item.title}>
                   <h3 className="subhead text-[22px] text-white">{item.title}</h3>

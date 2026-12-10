@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
 
 function isActive(href: string, pathname: string) {
@@ -15,9 +15,20 @@ function isActive(href: string, pathname: string) {
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 12);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
-    <header className="fixed top-0 z-50 w-full bg-[#0d0d0d]/70 backdrop-blur-md">
+    <header
+      data-scrolled={scrolled || open}
+      className="site-header fixed top-0 z-50 w-full bg-[#0d0d0d]/70 backdrop-blur-md"
+    >
       <div className="mx-auto flex h-[72px] w-full max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-12">
         <Link
           href="/"

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { Motion, motionBootScript } from "@/components/Motion";
 import { JsonLd, personJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -84,8 +85,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${manrope.variable} ${inter.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      // The inline script below adds a class before hydration.
+      suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
         <link
           href="https://api.fontshare.com/v2/css?f[]=open-sauce-two@400,500,600,700&display=swap"
           rel="stylesheet"
@@ -93,6 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-bg text-fg">
         <JsonLd data={personJsonLd} />
+        <Motion />
         <Header />
         <main className="flex-1 pt-[72px]">{children}</main>
         <Footer />
