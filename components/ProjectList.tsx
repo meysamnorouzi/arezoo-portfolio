@@ -56,13 +56,15 @@ const actionClass =
 
 function ProjectRow({ item }: { item: ProjectListing }) {
   const detailHref = item.slug ? `/work/${item.slug}` : site.socials.instagram;
+  // Without a case study, the title opens the live site when there is one.
+  const titleHref = item.slug ? detailHref : (item.website ?? detailHref);
 
   return (
     <li className="project-row flex flex-col gap-4 py-5 md:flex-row md:items-start md:justify-between md:gap-10 md:py-4">
       <div className="min-w-0">
         <h3 className="project-title font-ui text-[20px] font-normal leading-[1.3] tracking-[-0.2px] text-white md:text-[22px]">
           <SmartLink
-            href={detailHref}
+            href={titleHref}
             className="project-link"
           >
             {item.title}

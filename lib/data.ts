@@ -255,9 +255,8 @@ export type ProjectListing = {
 };
 
 export const projectListings: ProjectListing[] = [
-  // TODO: replace with the live URL of each website.
-  { title: "Dr. Shakib", subtitle: "Website & Experience Redesign", website: "https://www.instagram.com/arezouiux" },
-  { title: "Pafix Bartar", subtitle: "B2B Footwear Website", website: "https://www.instagram.com/arezouiux" },
+  { title: "Dr. Shakib", subtitle: "Website & Experience Redesign", website: "https://drshakib.ir/" },
+  { title: "Pafix Bartar", subtitle: "B2B Footwear Website", website: "https://paffixbartar.ir/" },
   { title: "Coffee Subscription", subtitle: "Website & Experience Redesign", slug: "coffee-subscription" },
   { title: "Voris", subtitle: "Website & Experience Redesign" },
   { title: "Lara", subtitle: "Website & Experience Redesign" },
