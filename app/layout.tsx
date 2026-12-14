@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Motion, motionBootScript } from "@/components/Motion";
+import { SiteFrame } from "@/components/SiteFrame";
 import { JsonLd, personJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -99,9 +100,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-bg text-fg">
         <JsonLd data={personJsonLd} />
         <Motion />
-        <Header />
-        <main className="flex-1 pt-[72px]">{children}</main>
-        <Footer />
+        <SiteFrame header={<Header />} footer={<Footer />}>
+          {children}
+        </SiteFrame>
       </body>
     </html>
   );

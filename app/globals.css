@@ -851,6 +851,54 @@ html.motion [data-in] .project-link {
   }
 }
 
+/* Footer "©": quietly opens the birthday page (components/SecretMark.tsx). */
+
+.secret-mark {
+  display: inline-grid;
+  width: 1.1em;
+  height: 1.1em;
+  place-items: center;
+  vertical-align: -0.16em;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.secret-mark-c,
+.secret-mark-heart {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.5s var(--ease-out) 0.15s,
+    transform 0.6s var(--ease-out) 0.15s;
+}
+
+.secret-mark-heart {
+  width: 0.92em;
+  height: 0.92em;
+  fill: #ff7aa8;
+  opacity: 0;
+  transform: scale(0.4) rotate(-14deg);
+  filter: drop-shadow(0 0 5px rgba(255, 122, 168, 0.75));
+}
+
+.secret-mark:hover .secret-mark-c,
+.secret-mark:focus-visible .secret-mark-c {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.secret-mark:hover .secret-mark-heart,
+.secret-mark:focus-visible .secret-mark-heart {
+  opacity: 1;
+  transform: none;
+}
+
+.secret-mark:focus-visible {
+  border-radius: 4px;
+  outline: 1px solid rgba(255, 122, 168, 0.6);
+  outline-offset: 2px;
+}
+
 /* Reduced motion: no movement, everything visible. ----------------------- */
 
 @media (prefers-reduced-motion: reduce) {

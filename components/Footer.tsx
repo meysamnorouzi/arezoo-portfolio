@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Container } from "@/components/Container";
+import { SecretMark } from "@/components/SecretMark";
 import { Words } from "@/components/Words";
 import { nav, site } from "@/lib/site";
 
@@ -98,7 +99,7 @@ export function Footer() {
         </div>
 
         <p className="mt-16 font-ui text-[13px] text-faint">
-          © {new Date().getFullYear()} {site.name}
+          <SecretMark /> {new Date().getFullYear()} {site.name}
         </p>
       </Container>
     </footer>

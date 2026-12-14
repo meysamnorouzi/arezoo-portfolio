@@ -45,3 +45,10 @@ next-env.d.ts
 /public/_img
 /site.zip
 !.env.production.example
+
+# birthday surprise: the private letter and photos stay on this machine,
+# and the sealed copy and media are generated (npm run gift)
+/gift/content.mjs
+/gift/media/
+/lib/gift/sealed.ts
+/public/_g
